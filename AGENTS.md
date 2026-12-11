@@ -16,33 +16,33 @@ Upgrade reminders emitted by this project's installed Next.js CLI during `next d
 
 <!-- END:nextjs-agent-upgrade -->
 
-# Contexto do projeto
+# AGENTS.md
 
-## O que é
+Orientações para agentes de IA trabalharem neste repositório.
 
-Uma vitrine de personagens dos X-Men com visual de seleção de lutador estilo arcade.
+## Sobre o projeto
+
+`tabnews-ia` — vitrine de personagens dos X-Men com visual de seleção de lutador estilo arcade, construída utilizando agentes de IA.
 
 ## Stack
 
-Leia o `package.json` para versões exatas. De forma geral: Next.js com App Router, React, TypeScript e Tailwind CSS.
+- **Next.js** com App Router
+- **React** / react-dom
+- **TypeScript**
+- **Tailwind CSS**
+
+Leia o `package.json` para versões exatas.
 
 ## Estrutura
 
-Leia o próprio sistema de arquivos para entender a estrutura atual — ela pode mudar. De forma geral:
+Leia o sistema de arquivos para entender a estrutura atual. De forma geral:
 
-- `app/` — rotas e páginas (App Router)
+- `app/` — rotas e páginas
 - `app/data/` — dados estáticos em TypeScript
 - `public/` — assets estáticos
 
-## Funcionalidades
-
-- Tela inicial com grade de personagens estilo fighting game — cada card tem gradiente, avatar emoji e efeito hover.
-- Ao clicar num personagem, vai para a página dele com nome, descrição e lista de poderes.
-- Navegação via Link do Next.js, sem JavaScript extra no cliente.
-- Páginas de personagem geradas estaticamente via `generateStaticParams`.
-
 ## Regras
 
-- Dados ficam em `app/data/` como arrays TypeScript — sem banco ou API externa.
+- Leia `package.json` e `next.config.ts` antes de escrever código.
 - Não adicione dependências sem perguntar.
 - Não refatore o que não foi pedido.

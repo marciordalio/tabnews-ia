@@ -1,0 +1,292 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>X-Men – Escolha seu Personagem</title>
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+
+    body {
+      font-family: 'Segoe UI', sans-serif;
+      background: #0a0a0f;
+      color: #fff;
+      min-height: 100vh;
+    }
+
+    /* ── TELA DE SELEÇÃO ── */
+    #tela-selecao {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      padding: 40px 20px;
+    }
+
+    #tela-selecao h1 {
+      font-size: 2.4rem;
+      letter-spacing: 4px;
+      text-transform: uppercase;
+      color: #f7c948;
+      text-shadow: 0 0 20px #f7c94880;
+      margin-bottom: 8px;
+    }
+
+    #tela-selecao p {
+      color: #aaa;
+      margin-bottom: 48px;
+      font-size: 1rem;
+      letter-spacing: 1px;
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+      gap: 24px;
+      max-width: 900px;
+      width: 100%;
+    }
+
+    .card {
+      background: #111120;
+      border: 2px solid #222;
+      border-radius: 16px;
+      padding: 28px 16px 20px;
+      text-align: center;
+      cursor: pointer;
+      transition: transform 0.2s, border-color 0.2s, box-shadow 0.2s;
+      user-select: none;
+    }
+
+    .card:hover {
+      transform: translateY(-8px) scale(1.03);
+      border-color: var(--cor);
+      box-shadow: 0 8px 32px var(--cor-shadow);
+    }
+
+    .card .avatar {
+      font-size: 3.6rem;
+      margin-bottom: 12px;
+      display: block;
+    }
+
+    .card .nome {
+      font-size: 1rem;
+      font-weight: 700;
+      letter-spacing: 1px;
+      text-transform: uppercase;
+      color: var(--cor);
+    }
+
+    .card .poder {
+      font-size: 0.72rem;
+      color: #777;
+      margin-top: 4px;
+    }
+
+    /* ── TELA DO PERSONAGEM ── */
+    #tela-personagem {
+      display: none;
+      min-height: 100vh;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 40px 20px;
+      text-align: center;
+      animation: fadeIn 0.4s ease;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(20px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+
+    #tela-personagem .big-avatar {
+      font-size: 7rem;
+      margin-bottom: 24px;
+      filter: drop-shadow(0 0 24px var(--cor-ativa));
+    }
+
+    #tela-personagem h2 {
+      font-size: 2.8rem;
+      letter-spacing: 6px;
+      text-transform: uppercase;
+      color: var(--cor-ativa);
+      text-shadow: 0 0 24px var(--cor-ativa);
+      margin-bottom: 8px;
+    }
+
+    #tela-personagem .subtitulo {
+      font-size: 0.9rem;
+      color: #888;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      margin-bottom: 32px;
+    }
+
+    #tela-personagem .descricao {
+      max-width: 560px;
+      line-height: 1.8;
+      color: #ccc;
+      font-size: 1rem;
+      margin-bottom: 40px;
+    }
+
+    #tela-personagem .poderes-lista {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      justify-content: center;
+      margin-bottom: 48px;
+    }
+
+    #tela-personagem .tag {
+      background: #ffffff10;
+      border: 1px solid var(--cor-ativa);
+      border-radius: 20px;
+      padding: 6px 16px;
+      font-size: 0.8rem;
+      color: var(--cor-ativa);
+      letter-spacing: 1px;
+    }
+
+    .btn-voltar {
+      background: transparent;
+      border: 2px solid #555;
+      border-radius: 10px;
+      color: #aaa;
+      padding: 12px 32px;
+      font-size: 0.9rem;
+      letter-spacing: 2px;
+      cursor: pointer;
+      text-transform: uppercase;
+      transition: border-color 0.2s, color 0.2s;
+    }
+
+    .btn-voltar:hover {
+      border-color: var(--cor-ativa);
+      color: #fff;
+    }
+  </style>
+</head>
+<body>
+
+<!-- ══ TELA DE SELEÇÃO ══ -->
+<section id="tela-selecao">
+  <h1>⚡ X-Men</h1>
+  <p>Escolha o seu mutante</p>
+
+  <div class="grid" id="grid-personagens"></div>
+</section>
+
+<!-- ══ TELA DO PERSONAGEM ══ -->
+<section id="tela-personagem">
+  <div class="big-avatar" id="p-avatar"></div>
+  <h2 id="p-nome"></h2>
+  <div class="subtitulo" id="p-subtitulo"></div>
+  <p class="descricao" id="p-descricao"></p>
+  <div class="poderes-lista" id="p-poderes"></div>
+  <button class="btn-voltar" onclick="voltar()">← Voltar</button>
+</section>
+
+<script>
+  const personagens = [
+    {
+      id: "wolverine",
+      nome: "Wolverine",
+      avatar: "🐺",
+      subtitulo: "O Melhor no Que Faz",
+      cor: "#f7c948",
+      descricao: "Logan é o mutante mais feroz dos X-Men. Com garras de adamantium e fator de cura sobre-humano, ele sobreviveu a séculos de conflito e ainda assim luta pelo que é certo.",
+      poderes: ["Garras de Adamantium", "Fator de Cura", "Força Sobre-Humana", "Esqueleto de Adamantium", "Sentidos Aguçados"]
+    },
+    {
+      id: "ciclope",
+      nome: "Ciclope",
+      avatar: "🔴",
+      subtitulo: "Líder dos X-Men",
+      cor: "#e74c3c",
+      descricao: "Scott Summers emite rajadas de energia óptica pelos olhos. Líder estratégico e determinado, ele carrega o peso de proteger a equipe e o sonho do Professor X.",
+      poderes: ["Rajadas Ópticas", "Liderança Tática", "Treinamento de Combate", "Disciplina Mental"]
+    },
+    {
+      id: "tempestade",
+      nome: "Tempestade",
+      avatar: "⛈️",
+      subtitulo: "Deusa do Clima",
+      cor: "#a8d8ea",
+      descricao: "Ororo Munroe controla os fenômenos climáticos da Terra. Rainha, professora e guerreira, ela comanda raios, ventos e tempestades com precisão sobrenatural.",
+      poderes: ["Controle do Clima", "Voo", "Relâmpagos", "Telecinese Atmosférica", "Resistência ao Frio"]
+    },
+    {
+      id: "jean",
+      nome: "Jean Grey",
+      avatar: "🔥",
+      subtitulo: "A Fênix",
+      cor: "#e67e22",
+      descricao: "Jean Grey é uma das mutantes mais poderosas já nascidas. Telépata e telecinética, ela abriga dentro de si a Fênix — uma força cósmica de destruição e renascimento.",
+      poderes: ["Telepatia", "Telecinese", "Força Fênix", "Leitura Mental", "Escudos Psiônicos"]
+    },
+    {
+      id: "gambito",
+      nome: "Gambito",
+      avatar: "🃏",
+      subtitulo: "O Ladrão Cajun",
+      cor: "#9b59b6",
+      descricao: "Remy LeBeau carrega carisma, charme e cartas carregadas de energia cinética. Ex-ladrão e agente duplo, ele nunca joga todas as cartas de uma vez.",
+      poderes: ["Energia Cinética", "Cartas Explosivas", "Hipnose Visual", "Acrobacia", "Roubo de Alto Nível"]
+    },
+    {
+      id: "fera",
+      nome: "Fera",
+      avatar: "🔵",
+      subtitulo: "O Cientista Azul",
+      cor: "#3498db",
+      descricao: "Hank McCoy é doutor em bioquímica, filósofo e ativista dos direitos dos mutantes — e também tem garras, pelagem azul e agilidade felina sobrenatural.",
+      poderes: ["Superinteligência", "Força e Agilidade", "Garras", "Química Avançada", "Atletismo Acrobático"]
+    },
+  ];
+
+  const grid = document.getElementById("grid-personagens");
+
+  personagens.forEach(p => {
+    const card = document.createElement("div");
+    card.className = "card";
+    card.style.setProperty("--cor", p.cor);
+    card.style.setProperty("--cor-shadow", p.cor + "44");
+    card.innerHTML = `
+      <span class="avatar">${p.avatar}</span>
+      <div class="nome">${p.nome}</div>
+      <div class="poder">${p.subtitulo}</div>
+    `;
+    card.addEventListener("click", () => abrirPersonagem(p));
+    grid.appendChild(card);
+  });
+
+  function abrirPersonagem(p) {
+    document.getElementById("p-avatar").textContent = p.avatar;
+    document.getElementById("p-nome").textContent = p.nome;
+    document.getElementById("p-subtitulo").textContent = p.subtitulo;
+    document.getElementById("p-descricao").textContent = p.descricao;
+
+    const lista = document.getElementById("p-poderes");
+    lista.innerHTML = "";
+    p.poderes.forEach(poder => {
+      const tag = document.createElement("span");
+      tag.className = "tag";
+      tag.textContent = poder;
+      lista.appendChild(tag);
+    });
+
+    document.getElementById("tela-personagem").style.setProperty("--cor-ativa", p.cor);
+    document.getElementById("tela-selecao").style.display = "none";
+    document.getElementById("tela-personagem").style.display = "flex";
+    window.scrollTo(0, 0);
+  }
+
+  function voltar() {
+    document.getElementById("tela-personagem").style.display = "none";
+    document.getElementById("tela-selecao").style.display = "flex";
+  }
+</script>
+</body>
+</html>

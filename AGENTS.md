@@ -34,6 +34,13 @@ Leia o próprio sistema de arquivos para entender a estrutura atual — ela pode
 - `app/data/` — dados estáticos em TypeScript
 - `public/` — assets estáticos
 
+## Funcionalidades
+
+- Tela inicial com grade de personagens estilo fighting game — cada card tem gradiente, avatar emoji e efeito hover.
+- Ao clicar num personagem, vai para a página dele com nome, descrição e lista de poderes.
+- Navegação via Link do Next.js, sem JavaScript extra no cliente.
+- Páginas de personagem geradas estaticamente via `generateStaticParams`.
+
 ## Regras
 
 - Dados ficam em `app/data/` como arrays TypeScript — sem banco ou API externa.

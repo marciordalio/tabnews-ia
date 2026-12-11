@@ -28,20 +28,14 @@ Leia o `package.json` para versões exatas. De forma geral: Next.js com App Rout
 
 ## Estrutura
 
-```
-app/
-  layout.tsx           # layout raiz
-  page.tsx             # tela inicial — grade de personagens
-  globals.css          # estilos globais
-  data/
-    personagens.ts     # dados dos personagens (array estático)
-  personagem/[id]/
-    page.tsx           # página de detalhe de cada personagem
-```
+Leia o próprio sistema de arquivos para entender a estrutura atual — ela pode mudar. De forma geral:
+
+- `app/` — rotas e páginas (App Router)
+- `app/data/` — dados estáticos em TypeScript
+- `public/` — assets estáticos
 
 ## Regras
 
-- Leia `package.json` e `next.config.ts` antes de escrever código.
 - Dados ficam em `app/data/` como arrays TypeScript — sem banco ou API externa.
 - Não adicione dependências sem perguntar.
 - Não refatore o que não foi pedido.

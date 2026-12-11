@@ -16,112 +16,32 @@ Upgrade reminders emitted by this project's installed Next.js CLI during `next d
 
 <!-- END:nextjs-agent-upgrade -->
 
-# AGENTS.md — X-Men Character Selector
+# Contexto do projeto
 
-## O que é este projeto
+## O que é
 
-Uma vitrine de personagens dos X-Men com visual de seleção de lutador (estilo arcade), construída em Next.js 16 com App Router, React 19, TypeScript e Tailwind CSS 4.
-
-O repositório se chama `tabnews-ia` porque a intenção original era implementar algo inspirado no [TabNews](https://tabnews.com.br) usando agentes de IA. O código atual é um experimento de UI com tema X-Men.
-
----
+Uma vitrine de personagens dos X-Men com visual de seleção de lutador estilo arcade.
 
 ## Stack
 
-| Camada       | Tecnologia                  | Versão  |
-|--------------|-----------------------------|---------|
-| Framework    | Next.js (App Router)        | 16.5.1  |
-| UI           | React                       | 19.3.1  |
-| Linguagem    | TypeScript                  | ^5      |
-| Estilização  | Tailwind CSS                | 4.3.3   |
-| Bundler dev  | Turbopack (via next dev)    | —       |
-| Fontes       | Geist Sans / Geist Mono     | Google Fonts |
+Leia o `package.json` para versões exatas. De forma geral: Next.js com App Router, React, TypeScript e Tailwind CSS.
 
----
-
-## Estrutura de arquivos
+## Estrutura
 
 ```
-/
-├── app/
-│   ├── layout.tsx              # Layout raiz (fontes Geist, metadata global)
-│   ├── page.tsx                # Tela inicial — grade de personagens
-│   ├── globals.css             # Reset + import do Tailwind
-│   ├── data/
-│   │   └── personagens.ts      # Array estático com os 12 personagens
-│   └── personagem/
-│       └── [id]/
-│           └── page.tsx        # Página de detalhe de cada personagem
-├── public/                     # Assets estáticos (SVGs padrão do Next.js)
-├── next.config.ts              # Config do Next.js (Turbopack + Tailwind loader)
-├── tsconfig.json
-└── package.json
+app/
+  layout.tsx           # layout raiz
+  page.tsx             # tela inicial — grade de personagens
+  globals.css          # estilos globais
+  data/
+    personagens.ts     # dados dos personagens (array estático)
+  personagem/[id]/
+    page.tsx           # página de detalhe de cada personagem
 ```
 
----
+## Regras
 
-## Funcionalidades
-
-### Tela inicial (`/`)
-- Grade responsiva (4 colunas em mobile, 6 em sm+) com todos os personagens.
-- Cada card tem gradiente de fundo, avatar emoji, nome colorido e efeito hover (escala + borda amarela).
-- Visual escuro com paleta `#0a0a0f`, tipografia uppercase e estética arcade.
-
-### Página de personagem (`/personagem/[id]`)
-- Exibe avatar ampliado, nome com glow colorido, subtítulo, descrição e lista de poderes em badges.
-- Gerada estaticamente via `generateStaticParams` — sem chamadas de servidor em runtime.
-- Redireciona para 404 se o `id` não existir no array.
-
----
-
-## Dados
-
-Todos os dados ficam em `app/data/personagens.ts` como um array TypeScript. Cada objeto tem:
-
-```ts
-{
-  id: string          // slug usado na URL
-  nome: string
-  avatar: string      // emoji
-  subtitulo: string
-  cor: string         // hex — usada em texto, bordas e glow
-  bg: string          // classes Tailwind para gradiente de fundo
-  descricao: string
-  poderes: string[]
-}
-```
-
-Personagens disponíveis: Wolverine, Ciclope, Tempestade, Jean Grey, Gambito, Fera, Vampira, Noturno, Homem de Gelo, Psylocke, Magneto, Professor X.
-
----
-
-## Como rodar
-
-```bash
-npm install
-npm run dev      # inicia em http://localhost:3000 com Turbopack
-npm run build    # build de produção
-npm run lint     # ESLint
-```
-
----
-
-## Configurações relevantes
-
-**`next.config.ts`**
-- `cacheComponents: true` — habilita cache de componentes do servidor.
-- `partialPrefetching: true` — pré-carrega rotas parcialmente no cliente.
-- Turbopack configurado para processar arquivos `.css` com `@tailwindcss/turbopack`.
-
-**`globals.css`**
-- Importa o Tailwind via `@import "tailwindcss"` (sintaxe da v4).
-- Define background `#0a0a0f` e cor `#fff` globalmente no `body`.
-
----
-
-## Próximos passos sugeridos
-
-- Substituir emojis por imagens reais dos personagens.
-- Atualizar o `metadata` em `layout.tsx` (título e descrição ainda são os padrões do `create-next-app`).
-- Implementar a proposta original: integração com a API do TabNews e agentes de IA.
-- Adicionar busca/filtro de personagens na tela inicial.
+- Leia `package.json` e `next.config.ts` antes de escrever código.
+- Dados ficam em `app/data/` como arrays TypeScript — sem banco ou API externa.
+- Não adicione dependências sem perguntar.
+- Não refatore o que não foi pedido.

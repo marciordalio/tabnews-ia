@@ -1,46 +1,61 @@
-import Link from "next/link";
-import { personagens } from "./data/personagens";
+import { Suspense } from "react";
+import Confetti from "./components/Confetti";
+
+async function getTotalConteudos(): Promise<number | null> {
+  try {
+    const res = await fetch(
+      "https://www.tabnews.com.br/api/v1/contents?strategy=new&per_page=1&page=1",
+      { next: { revalidate: 3600 } }
+    );
+    const total = res.headers.get("x-pagination-total-rows");
+    return total ? parseInt(total, 10) : null;
+  } catch {
+    return null;
+  }
+}
+
+async function TotalConteudos() {
+  const total = await getTotalConteudos();
+  if (total === null) return null;
+
+  return (
+    <p className="text-gray-500 text-sm">
+      <span className="text-[#3D9EE8] font-bold text-base">
+        {total.toLocaleString("pt-BR")}
+      </span>{" "}
+      conteúdos já publicados
+    </p>
+  );
+}
 
 export default function Home() {
   return (
-    <main className="min-h-screen bg-[#0a0a0f] flex flex-col items-center py-10 px-4">
+    <main className="min-h-screen bg-[#0a0a0f] flex flex-col items-center justify-center px-4 gap-8">
+      <Confetti />
 
-      {/* header estilo arcade */}
-      <div className="mb-2 text-center">
-        <div className="text-xs tracking-[6px] text-gray-500 uppercase mb-1">Marvel</div>
-        <h1 className="text-5xl font-black tracking-widest uppercase text-white">
-          X-<span className="text-yellow-400">MEN</span>
+      <div className="text-center max-w-xl">
+        <h1 className="text-2xl font-bold text-[#3D9EE8] uppercase tracking-widest mb-6">
+          Em construção
         </h1>
-        <div className="text-xs tracking-[4px] text-gray-500 uppercase mt-1">Choose Your Fighter</div>
+        <p className="text-gray-300 text-lg leading-relaxed">
+          Estamos neste exato momento reconstruindo o tabNews, um lugar na
+          internet para quem trabalha com tecnologia e precisa consumir
+          conteúdos com valor concreto.
+        </p>
       </div>
 
-      {/* linha decorativa */}
-      <div className="w-full max-w-4xl h-[2px] bg-gradient-to-r from-transparent via-yellow-400 to-transparent my-6" />
+      <Suspense>
+        <TotalConteudos />
+      </Suspense>
 
-      {/* grade de personagens */}
-      <div className="grid grid-cols-4 sm:grid-cols-6 gap-2 max-w-4xl w-full">
-        {personagens.map((p) => (
-          <Link key={p.id} href={`/personagem/${p.id}`} className="group relative aspect-square rounded-lg overflow-hidden border-2 border-[#222] hover:border-yellow-400 transition-all duration-150 hover:scale-110 hover:z-10">
-            {/* fundo gradiente */}
-            <div className={`absolute inset-0 bg-gradient-to-b ${p.bg} opacity-80`} />
-
-            {/* avatar */}
-            <div className="absolute inset-0 flex items-center justify-center text-5xl group-hover:scale-125 transition-transform duration-150">
-              {p.avatar}
-            </div>
-
-            {/* nome embaixo */}
-            <div className="absolute bottom-0 inset-x-0 bg-black/70 py-1 text-center">
-              <span className="text-[9px] font-bold uppercase tracking-widest" style={{ color: p.cor }}>
-                {p.nome}
-              </span>
-            </div>
-          </Link>
-        ))}
-      </div>
-
-      <div className="w-full max-w-4xl h-[2px] bg-gradient-to-r from-transparent via-yellow-400 to-transparent my-6" />
-      <p className="text-gray-700 text-xs tracking-widest uppercase">Clique para selecionar</p>
+      <a
+        href="https://tabnews.com.br"
+        target="_blank"
+        rel="noopener noreferrer"
+        className="animate-float px-8 py-3 bg-[#3D9EE8] hover:bg-[#2e8fd8] text-white text-sm uppercase tracking-widest font-bold rounded transition-colors duration-150"
+      >
+        Visitar o tabNews
+      </a>
     </main>
   );
 }

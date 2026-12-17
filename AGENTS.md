@@ -24,6 +24,8 @@ Orientações para agentes de IA trabalharem neste repositório.
 
 `tabnews-ia` — vitrine de personagens dos X-Men com visual de seleção de lutador estilo arcade, construída utilizando agentes de IA.
 
+🔗 https://silver-bassoon-v7665w9gxrw2ww7j-3000.app.github.dev
+
 ## Stack
 
 - **Next.js** com App Router
@@ -46,3 +48,28 @@ Leia o sistema de arquivos para entender a estrutura atual. De forma geral:
 - Leia `package.json` e `next.config.ts` antes de escrever código.
 - Não adicione dependências sem perguntar.
 - Não refatore o que não foi pedido.
+
+## Commits
+
+Siga o padrão [Conventional Commits](https://www.conventionalcommits.org/):
+
+```
+<tipo>(<escopo opcional>): <descrição curta>
+```
+
+Tipos permitidos:
+- `feat` — nova funcionalidade
+- `fix` — correção de bug
+- `docs` — mudanças em documentação
+- `style` — formatação, sem mudança de lógica
+- `refactor` — refatoração sem nova feature ou fix
+- `perf` — melhoria de performance
+- `test` — adição ou correção de testes
+- `chore` — tarefas de build, configs, dependências
+
+Exemplos:
+```
+feat(personagem): adiciona página de detalhes do Ciclope
+fix(home): corrige layout quebrado em mobile
+chore: atualiza dependências do Next.js
+```
